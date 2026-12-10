@@ -1,0 +1,24 @@
+# Local PostgreSQL for development and tests. Production uses Neon (hosted Postgres).
+# Start:  docker compose up -d
+# Wipe:   docker compose down -v
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: wiki
+      POSTGRES_PASSWORD: wiki_local_only
+      POSTGRES_DB: wiki
+    ports:
+      # 5434 so it doesn't clash with the cs452 project's database on 5433.
+      - "5434:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wiki -d wiki"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  pgdata:

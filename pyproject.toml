@@ -1,0 +1,28 @@
+# Install for development with:  pip install -e ".[dev]"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wikipipe"
+version = "0.1.0"
+description = "Wikipedia health-article pipeline: 10-year pageview seed plus hourly edit ingestion"
+requires-python = ">=3.10"
+dependencies = [
+    "psycopg[binary]>=3.1",   # PostgreSQL driver
+    "python-dotenv>=1.0",     # loads settings from .env
+    "requests>=2.31",         # HTTP client for the Wikimedia APIs
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+wikipipe = "wikipipe.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
