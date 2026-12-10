@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install .
+      - run: pip install -e .
       - name: Ingest edits since the last cursor
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
